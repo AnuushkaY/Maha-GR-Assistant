@@ -276,6 +276,243 @@ def format_gr_reference_code(code: str) -> str:
 
 
 # ============================================================
+# Official Department Lookup
+# ============================================================
+
+DEPARTMENT_LOOKUP = {
+    "higher and technical education": {
+        "en": "Higher and Technical Education Department",
+        "mr": "उच्च व तंत्र शिक्षण विभाग"
+    },
+    "higher & technical education": {
+        "en": "Higher and Technical Education Department",
+        "mr": "उच्च व तंत्र शिक्षण विभाग"
+    },
+    "rural development": {
+        "en": "Rural Development Department",
+        "mr": "ग्राम विकास विभाग"
+    },
+    "finance": {
+        "en": "Finance Department",
+        "mr": "वित्त विभाग"
+    },
+    "revenue": {
+        "en": "Revenue and Forest Department",
+        "mr": "महसूल व वन विभाग"
+    },
+    "revenue and forest": {
+        "en": "Revenue and Forest Department",
+        "mr": "महसूल व वन विभाग"
+    },
+    "health": {
+        "en": "Public Health Department",
+        "mr": "सार्वजनिक आरोग्य विभाग"
+    },
+    "public health": {
+        "en": "Public Health Department",
+        "mr": "सार्वजनिक आरोग्य विभाग"
+    },
+    "agriculture": {
+        "en": "Agriculture, Animal Husbandry, Dairy Development and Fisheries Department",
+        "mr": "कृषी, पशुसंवर्धन, दुग्धव्यवसाय विकास व मत्स्यव्यवसाय विभाग"
+    },
+    "school education": {
+        "en": "School Education and Sports Department",
+        "mr": "शालेय शिक्षण व क्रीडा विभाग"
+    },
+    "law and judiciary": {
+        "en": "Law and Judiciary Department",
+        "mr": "विधी व न्याय विभाग"
+    },
+    "water resources": {
+        "en": "Water Resources Department",
+        "mr": "जलसंपदा विभाग"
+    },
+    "industries": {
+        "en": "Industries, Energy and Labour Department",
+        "mr": "उद्योग, ऊर्जा व कामगार विभाग"
+    },
+    "urban development": {
+        "en": "Urban Development Department",
+        "mr": "नगर विकास विभाग"
+    },
+    "general administration": {
+        "en": "General Administration Department",
+        "mr": "सामान्य प्रशासन विभाग"
+    }
+}
+
+
+def get_official_department_name(dept_name: str, language: str = "English") -> str:
+    """
+    Looks up the official Maharashtra Government Department name in the
+    target language ("English" or "Marathi").
+    """
+    if not dept_name:
+        return "General Administration Department" if language == "English" else "सामान्य प्रशासन विभाग"
+
+    clean_key = dept_name.strip().lower()
+    lang_code = "mr" if str(language).strip().lower() in ("mr", "marathi", "मराठी") else "en"
+
+    # Search exact match
+    if clean_key in DEPARTMENT_LOOKUP:
+        return DEPARTMENT_LOOKUP[clean_key][lang_code]
+
+    # Partial match search
+    for key, value in DEPARTMENT_LOOKUP.items():
+        if key in clean_key or clean_key in key:
+            return value[lang_code]
+
+    # Fallback if unknown department
+    if lang_code == "mr":
+        return f"{dept_name} विभाग" if not dept_name.endswith("विभाग") else dept_name
+    else:
+        return f"{dept_name} Department" if not dept_name.lower().endswith("department") else dept_name
+
+
+# ============================================================
+# Deterministic Amount in Words
+# ============================================================
+
+_EN_UNITS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+             "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+_EN_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+_MR_UNITS = {
+    0: "", 1: "एक", 2: "दोन", 3: "तीन", 4: "चार", 5: "पाच", 6: "सहा", 7: "सात", 8: "आठ", 9: "ऊऊ",
+    10: "दहा", 11: "अकरा", 12: "बारा", 13: "तेरा", 14: "चौदा", 15: "पंधरा", 16: "सोळा", 17: "सतरा",
+    18: "अठरा", 19: "एकोणीस", 20: "वीस", 21: "एकवीस", 22: "बावीस", 23: "तेवीस", 24: "चौवीस",
+    25: "पंचवीस", 26: "सव्वीस", 27: "सत्तावीस", 28: "अठ्ठावीस", 29: "एकोणतीस", 30: "तीस",
+    31: "एकतीस", 32: "बत्तीस", 33: "तेत्तीस", 34: "चौत्तीस", 35: "तीस", 36: "छत्तीस",
+    37: "सदतीस", 38: "अडतीस", 39: "एकोणचाळीस", 40: "चाळीस", 41: "एकचाळीस", 42: "बेचाळीस",
+    43: "त्रेशेचाळीस", 44: "चौचाळीस", 45: "पंचेचाळीस", 46: "शेचाळीस", 47: "सत्ताचाळीस",
+    48: "अष्ठेचाळीस", 49: "एकोणपन्नास", 50: "पन्नास", 51: "एकपन्नास", 52: "बावन्न",
+    53: "त्रेपन्न", 54: "चौपन्न", 55: "पन्न", 56: "छप्पन्न", 57: "सत्तावन्न", 58: "अठ्ठावन्न",
+    59: "एकोणसाठ", 60: "साठ", 61: "एकसाठ", 62: "बासाठ", 63: "त्रेसाठ", 64: "चौसाठ", 65: "पासष्ठ",
+    66: "सहासाठ", 67: "सदुसष्ठ", 68: "अडसष्ठ", 69: "एकोणसत्तर", 70: "सत्तर", 71: "एकस्तर",
+    72: "बाहत्तर", 73: "त्र्याहत्तर", 74: "चौऱ्याहत्तर", 75: "पंचाहत्तर", 76: "शहात्तर",
+    77: "सत्त्याहत्तर", 78: "अठ्ठ्याहत्तर", 79: "एकोणऐंशी", 80: "ऐंशी", 81: "एकऐंशी",
+    82: "ब्याऐंशी", 83: "त्र्याऐंशी", 84: "चौऱ्याऐंशी", 85: "पंचाऐंशी", 86: "शहाऐंशी",
+    87: "सत्त्याऐंशी", 88: "अठ्ठ्याऐंशी", 89: "एकोणनव्वद", 90: "नव्वद", 91: "एकान्वद",
+    92: "ब्यान्वद", 93: "त्र्यान्वद", 94: "चौऱ्यान्वद", 95: "पंचान्वद", 96: "शहान्वद",
+    97: "सत्त्यान्वद", 98: "अठ्ठ्यान्वद", 99: "एकोणशे"
+}
+
+
+def _en_under_thousand(n: int) -> str:
+    if n == 0:
+        return ""
+    if n < 20:
+        return _EN_UNITS[n]
+    if n < 100:
+        rem = _EN_UNITS[n % 10]
+        return _EN_TENS[n // 10] + (" " + rem if rem else "")
+    rem = _en_under_thousand(n % 100)
+    return _EN_UNITS[n // 100] + " Hundred" + (" " + rem if rem else "")
+
+
+def _mr_under_thousand(n: int) -> str:
+    if n == 0:
+        return ""
+    if n < 100:
+        return _MR_UNITS.get(n, str(n))
+    rem = _mr_under_thousand(n % 100)
+    hundred_part = _MR_UNITS.get(n // 100, str(n // 100)) + " शे"
+    return hundred_part + (" " + rem if rem else "")
+
+
+def generate_amount_in_words(amount, language: str = "English") -> str:
+    """
+    Deterministically generates amount in words for Indian numbering.
+    Supports English ("Fifty Lakh Rupees Only") and Marathi ("पन्नास लाख रुपये फक्त").
+    """
+    if amount in (None, ""):
+        return ""
+
+    try:
+        num = int(round(float(amount)))
+    except (ValueError, TypeError):
+        return str(amount)
+
+    if num == 0:
+        return "Zero Rupees Only" if language.lower() == "english" else "शून्य रुपये फक्त"
+
+    is_marathi = str(language).strip().lower() in ("mr", "marathi", "मराठी")
+
+    crore = num // 10000000
+    num %= 10000000
+
+    lakh = num // 100000
+    num %= 100000
+
+    thousand = num // 1000
+    num %= 1000
+
+    remainder = num
+
+    if is_marathi:
+        parts = []
+        if crore > 0:
+            parts.append(f"{_mr_under_thousand(crore)} कोटी")
+        if lakh > 0:
+            parts.append(f"{_mr_under_thousand(lakh)} लाख")
+        if thousand > 0:
+            parts.append(f"{_mr_under_thousand(thousand)} हजार")
+        if remainder > 0:
+            parts.append(_mr_under_thousand(remainder))
+
+        words = " ".join(parts).strip()
+        return f"{words} रुपये फक्त"
+    else:
+        parts = []
+        if crore > 0:
+            parts.append(f"{_en_under_thousand(crore)} Crore")
+        if lakh > 0:
+            parts.append(f"{_en_under_thousand(lakh)} Lakh")
+        if thousand > 0:
+            parts.append(f"{_en_under_thousand(thousand)} Thousand")
+        if remainder > 0:
+            parts.append(_en_under_thousand(remainder))
+
+        words = " ".join(parts).strip()
+        return f"{words} Rupees Only"
+
+
+# ============================================================
+# Officer Name Transliteration Helper
+# ============================================================
+
+_COMMON_NAMES_TRANSLITERATION = {
+    "rajesh kumar": "राजेश कुमार",
+    "sunil sharma": "सुनील शर्मा",
+    "amit shah": "अमित शाह",
+    "priya deshmukh": "प्रिया देशमुख",
+    "sanjay patil": "संजय पाटील",
+    "anita joshi": "अनिता जोशी",
+    "vijay kadam": "विजय कदम",
+    "prakash mehta": "प्रकाश मेहता",
+}
+
+
+def transliterate_officer_name(name: str, language: str = "English") -> str:
+    """
+    Transliterates officer name deterministically if available, or returns name.
+    """
+    if not name:
+        return ""
+
+    is_marathi = str(language).strip().lower() in ("mr", "marathi", "मराठी")
+    if not is_marathi:
+        return name
+
+    clean = name.strip().lower()
+    if clean in _COMMON_NAMES_TRANSLITERATION:
+        return _COMMON_NAMES_TRANSLITERATION[clean]
+
+    return name
+
+
+# ============================================================
 # Local Test
 # ============================================================
 

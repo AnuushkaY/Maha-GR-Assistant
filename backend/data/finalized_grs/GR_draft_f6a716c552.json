@@ -1,0 +1,79 @@
+{
+    "metadata": {
+        "draft_id": "draft_f6a716c552",
+        "department": "Higher and Technical Education Department",
+        "gr_ref_number": "GR-2026/ED-404/TAB-10",
+        "gazette_date": "2026-07-29",
+        "language": "English",
+        "created_at": "2026-07-30T02:02:53Z"
+    },
+    "header": {
+        "title_text": "GOVERNMENT OF MAHARASHTRA",
+        "department": "Higher and Technical Education Department",
+        "address": "Madame Cama Road, Hutatma Rajguru Chowk, Mantralaya, Mumbai - 400 032.",
+        "date": "2026-07-29",
+        "gr_number": "GR-2026/ED-404/TAB-10"
+    },
+    "title": "Sanction of Grant-in-Aid for AI Research Excellence Centre",
+    "preamble": {
+        "objective": "Establish state-of-the-art AI Research Centres in Government Engineering Colleges across Maharashtra.",
+        "background": "In accordance with the State Innovation Policy 2026, government institutions require financial support for AI infrastructure.",
+        "target_beneficiaries": "Engineering Students and Research Scholars in Maharashtra State Universities.",
+        "eligibility_criteria": "NAAC A+ accredited Government Engineering Institutes."
+    },
+    "government_order": {
+        "decision": "Sanction is hereby accorded to allocate Rs. 50,00,000 for setting up AI Research Labs.",
+        "order_points": [
+            "Establish state-of-the-art AI Research Centres in Government Engineering Colleges across Maharashtra.",
+            "Eligibility & Beneficiaries: Engineering Students and Research Scholars in Maharashtra State Universities. - NAAC A+ accredited Government Engineering Institutes."
+        ]
+    },
+    "financial": {
+        "include_financials": true,
+        "total_amount": 5000000.0,
+        "total_amount_formatted": "₹50,00,000",
+        "total_amount_in_words": "Fifty Lakh Rupees Only",
+        "budget_head": "2203-Technical Education-105-01",
+        "breakdown": [
+            {
+                "item_name": "High Performance GPU Servers",
+                "amount": 3500000.0,
+                "formatted_amount": "₹35,00,000"
+            },
+            {
+                "item_name": "Lab Software Licences",
+                "amount": 1500000.0,
+                "formatted_amount": "₹15,00,000"
+            }
+        ]
+    },
+    "terms": [
+        "Funds must be utilized before March 31, 2027.",
+        "Quarterly utilization certificates must be submitted to the Directorate."
+    ],
+    "signature": {
+        "governor_statement": "By order and in the name of the Governor of Maharashtra.",
+        "officer_name": "Rajesh Kumar",
+        "officer_designation": "Joint Secretary to Government"
+    },
+    "distribution": [
+        "Director of Technical Education, M.S. Mumbai",
+        "Accountant General (A&E), Maharashtra I/II",
+        "Finance Department, Mantralaya, Mumbai"
+    ],
+    "appendix": {
+        "title": "Appendix 'A'",
+        "breakdown_items": [
+            {
+                "item_name": "High Performance GPU Servers",
+                "amount": 3500000.0,
+                "formatted_amount": "₹35,00,000"
+            },
+            {
+                "item_name": "Lab Software Licences",
+                "amount": 1500000.0,
+                "formatted_amount": "₹15,00,000"
+            }
+        ]
+    }
+}

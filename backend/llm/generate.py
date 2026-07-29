@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 import os
 import re
@@ -7,7 +9,66 @@ from collections import defaultdict
 from dotenv import load_dotenv
 from google import genai
 
-from llm.prompts import DRAFT_GENERATION_PROMPT, ANSWER_GENERATION_PROMPT
+try:
+    from llm.prompts import DRAFT_GENERATION_PROMPT, ANSWER_GENERATION_PROMPT
+except ImportError:
+    ANSWER_GENERATION_PROMPT = """
+Role:
+You are MAHA-GR-ALIGN, an expert AI assistant for Maharashtra Government Resolutions (GRs).
+
+Purpose:
+Answer the user's question using ONLY the retrieved Government Resolution context provided below.
+
+Retrieved Government Resolution Context:
+{retrieved_chunks}
+
+User Question:
+{query}
+
+Instructions:
+1. Answer ONLY using the retrieved context.
+2. Return valid JSON.
+
+Return EXACTLY this JSON structure:
+{{
+    "answer_found": true,
+    "answer": "string",
+    "relevant_grs": [],
+    "supporting_clauses": [],
+    "summary": "string"
+}}
+"""
+
+    DRAFT_GENERATION_PROMPT = """
+Role:
+You are MAHA-GR-ALIGN, an expert AI assistant for Maharashtra Government Resolutions (GRs).
+
+Purpose:
+Answer the user's request using ONLY the retrieved Government Resolution context provided below.
+
+Target Output Language: {language}
+
+Retrieved Government Resolution Context:
+{retrieved_chunks}
+
+User Request:
+{query}
+
+Instructions:
+1. Use ONLY the retrieved context.
+2. Return valid JSON.
+
+Return EXACTLY this JSON structure:
+{{
+    "title": "string",
+    "background": "string",
+    "objectives": [],
+    "main_content": "string",
+    "financial_details": "string",
+    "references": [],
+    "assumptions": []
+}}
+"""
 
 
 # ---------------------------------------
