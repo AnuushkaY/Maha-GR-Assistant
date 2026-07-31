@@ -1,0 +1,32 @@
+{
+    "draft_id": "upload_bde10a9ab2",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "upload_bde10a9ab2",
+            "department": "Finance",
+            "gr_ref_number": "GR-UPLOAD-TEST",
+            "gazette_date": "2026-08-02",
+            "language": "English",
+            "source": "upload"
+        },
+        "title": "Uploaded PDF Conflict Test",
+        "full_content": "Government of Maharashtra\nDepartment: Finance\nGR Reference: GR-UPLOAD-TEST\nSubject: Uploaded PDF Conflict Test\nDate: 2026-08-02\n\nThis is an uploaded document."
+    },
+    "workflow": "REJECTED",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "The new GR document, 'GR-UPLOAD-TEST' from the Finance Department, contains only the generic statement 'This is an uploaded document.' and lacks any specific mandates, financial allocations, eligibility criteria, or timelines. Due to the absence of substantive content in the new GR, it is not possible to detect any direct contradictions, financial inconsistencies, eligibility inconsistencies, or temporal conflicts with the existing active Government Resolutions from the Higher and Technical Education Department.",
+        "conflicts": [],
+        "missing_information": [
+            "The new GR document 'GR-UPLOAD-TEST' lacks specific details regarding its purpose, mandates, financial implications, beneficiary criteria, or operational timelines. This absence of substantive content prevents a comprehensive conflict analysis against existing GRs."
+        ],
+        "warnings": [
+            "The content of the new GR ('This is an uploaded document.') is insufficient for a meaningful conflict detection process. To perform an effective analysis, the new GR must contain specific, actionable information."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-07-31T17:36:04Z",
+    "updated_at": "2026-07-31T17:36:12Z"
+}

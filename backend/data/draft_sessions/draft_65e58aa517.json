@@ -1,0 +1,53 @@
+{
+    "draft_id": "draft_65e58aa517",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_65e58aa517",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/PHASE6-TEST",
+            "gazette_date": "2026-08-01",
+            "language": "English",
+            "created_at": "2026-07-31T17:35:21Z"
+        },
+        "title": "Phase 6 Conflict Detection Test Grant",
+        "full_content": "GOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nGovernment of Maharashtra, Mantralaya, Mumbai - 400 032.\n\nDate: 1st August 2026\n\n**Government Resolution No.: GR-2026/PHASE6-TEST**\n\n**Subject: Phase 6 Conflict Detection Test Grant.**\n\n**Preamble (प्रस्तावना):**\nWhereas, the Higher and Technical Education Department is actively engaged in the process of testing the newly implemented phase 6 pipeline to enhance system capabilities and ensure operational efficiency. The core policy objective underpinning this initiative is the rigorous testing of the AI conflict engine to identify and rectify potential issues proactively.\n\nAnd whereas, the target beneficiaries for this critical testing phase are identified as System Administrators who are directly involved in the system's deployment and maintenance. The eligibility criteria for availing support under this initiative mandate active participation in testing the system.\n\nNow, therefore, after careful consideration, the Government of Maharashtra is pleased to issue the following order:\n\n**Government Decision / Order (शासन निर्णय):**\nSanction is hereby accorded to allocate an amount of ₹10,000/- (Rupees Ten Thousand Only) for the comprehensive testing activities related to the Phase 6 Conflict Detection Test, as outlined in the preamble.\n\n**Financial Sanctions & Budget Head:**\n1.  The expenditure sanctioned vide this Government Resolution shall be to the tune of ₹10,000/- (Rupees Ten Thousand Only).\n2.  This expenditure shall be debited to the Budget Head: **0000-Test-Head** during the financial year 2026-27.\n3.  The detailed breakdown of this financial sanction is appended at 'Appendix A' to this Government Resolution.\n\n**Terms & Conditions (अटी व शर्ती):**\n1.  The sanctioned amount shall be utilized strictly for the purpose of testing the system and for activities directly related to conflict detection and resolution as per the approved plan.\n2.  All expenditure shall be incurred in strict adherence to the existing financial rules, regulations, and procurement procedures of the Government of Maharashtra.\n3.  Proper accounts of the expenditure incurred shall be maintained by the implementing authority and shall be open for audit by the Accountant General (A&E), Maharashtra, and other authorized audit bodies.\n4.  The beneficiaries must ensure that all conflicts detected during the testing phase are duly documented, investigated, and resolved in a timely and efficient manner.\n5.  A utilization certificate along with a progress report of the testing activities must be submitted to the Higher and Technical Education Department upon completion of the testing phase.\n\n**By order and in the name of the Governor of Maharashtra,**\n\n(Test Officer)\n(System Tester)\nHigher and Technical Education Department\n\n**Copy Distribution List (प्रत माहिती व आवश्यक कार्यवाहीसाठी अग्रेषित):**\n1.  The Hon'ble Minister, Higher and Technical Education Department, Mantralaya, Mumbai.\n2.  The Hon'ble Minister of State, Higher and Technical Education Department, Mantralaya, Mumbai.\n3.  The Principal Secretary, Higher and Technical Education Department, Mantralaya, Mumbai.\n4.  The Finance Department, Mantralaya, Mumbai.\n5.  The Accountant General (A&E), Maharashtra, Mumbai/Nagpur.\n6.  The Director of Accounts and Treasuries, Maharashtra State, Mumbai.\n7.  Tester (for necessary action).\n8.  Select File, Higher and Technical Education Department.\n\n---\n**Appendix A**\n**(Refer to Para 3 of Government Decision / Order No. GR-2026/PHASE6-TEST, dated 1st August 2026)**\n\n**Financial Breakdown for Phase 6 Conflict Detection Test Grant**\n\n| Sr. No. | Item Description  | Amount (₹) |\n|---------|-------------------|------------|\n| 1.      | Test Item 1       | 10,000     |\n| **Total** |                   | **10,000** |\n\n(Test Officer)\n(System Tester)\nHigher and Technical Education Department\n\nThis is a small edit to resolve conflicts."
+    },
+    "workflow": "FINALIZED",
+    "conflict_report": {
+        "has_conflicts": true,
+        "conflict_count": 1,
+        "summary": "The new Government Resolution (GR) directly contradicts an existing active GR by sharing the exact same GR number, date, and subject, while having minor differences in content. This creates administrative ambiguity regarding the authoritative version.",
+        "conflicts": [
+            {
+                "conflict_id": "GR_ID_DUPLICATION_001",
+                "type": "Direct Contradiction",
+                "severity": "High",
+                "confidence": 1.0,
+                "existing_gr_id": "GR-2026/PHASE6-TEST",
+                "existing_document": "GR_draft_a2e497e737.pdf",
+                "existing_department": "Higher and Technical Education Department",
+                "existing_chunk_numbers": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "existing_clause": "GOVERNMENT RESOLUTION NO.: GR-2026/PHASE6-TEST, Subject: Phase 6 Conflict Detection Test Grant. Date: 1st August, 2026.",
+                "new_clause": "Government Resolution No.: GR-2026/PHASE6-TEST, Subject: Phase 6 Conflict Detection Test Grant. Date: 1st August 2026",
+                "reason": "The new GR document has been issued with the exact same Government Resolution Number (GR-2026/PHASE6-TEST), Date (1st August 2026), and Subject (Phase 6 Conflict Detection Test Grant) as an existing active GR (`GR_draft_a2e497e737.pdf`). Despite sharing identical identifiers, the content of the two GRs is not perfectly identical, exhibiting minor differences in the phrasing of the preamble, terms and conditions (e.g., the new GR omits the explicit clause about surrendering unspent balance and the detailed eligibility criteria from the T&C section), and the copy distribution list. The new GR does not explicitly state that it supersedes the existing GR. This creates a direct administrative contradiction and ambiguity, as two distinct GRs cannot simultaneously be active under the same unique identifier, leading to potential confusion regarding which version is authoritative.",
+                "recommended_resolution": "The new GR should be revised to explicitly state that it supersedes the existing Government Resolution No. GR-2026/PHASE6-TEST, Dated: 1st August 2026. Alternatively, if the intent was to issue an amendment, the new GR should be assigned a distinct amendment number or a new GR number that clearly references and modifies the original GR."
+            }
+        ],
+        "missing_information": [
+            "The new GR's 'Terms & Conditions' section omits the explicit clause regarding the prompt surrender of any unspent balance, which was present in the existing GR (T&C #5 of GR_draft_a2e497e737.pdf).",
+            "The new GR's 'Terms & Conditions' section does not explicitly reiterate the eligibility criteria for beneficiaries (direct and active involvement in system testing) as a separate point, unlike the existing GR (T&C #6 of GR_draft_a2e497e737.pdf), although it is mentioned in the preamble."
+        ],
+        "warnings": []
+    },
+    "resolution": null,
+    "revision": 2,
+    "created_at": "2026-07-31T17:35:21Z",
+    "updated_at": "2026-07-31T17:36:44Z"
+}

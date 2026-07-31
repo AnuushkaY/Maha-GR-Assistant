@@ -1,0 +1,30 @@
+{
+    "draft_id": "draft_60f60deb66",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_60f60deb66",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/PHASE6-TEST-CONFLICT",
+            "gazette_date": "2026-08-01",
+            "language": "English",
+            "created_at": "2026-07-31T17:36:57Z"
+        },
+        "title": "Phase 6 Conflict Detection Test Grant",
+        "full_content": "GOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nMantralaya, Mumbai 400 032.\nDate: 1st August 2026\n\nGovernment Resolution No.: GR-2026/PHASE6-TEST-CONFLICT\n\nSubject: Phase 6 Conflict Detection Test Grant\n\nप्रस्तावना (Preamble):\nThe Government of Maharashtra, Higher and Technical Education Department, has newly implemented the Phase 6 pipeline as part of its ongoing system enhancements. The core policy objective of this Government Resolution is to facilitate the rigorous testing of the AI conflict engine within this new pipeline. This grant aims to support the necessary activities for robust conflict detection and resolution. Target beneficiaries for this initiative are System Administrators who are actively involved in the system's deployment and maintenance. Eligibility criteria for utilizing this grant require direct involvement in testing the newly implemented system to ensure its operational integrity and efficiency.\n\nशासन निर्णय (Government Decision / Order):\nIn light of the above preamble, the Government of Maharashtra is pleased to accord sanction for the immediate allocation of funds to ensure comprehensive testing of the newly implemented Phase 6 pipeline's AI conflict engine. Sanction is hereby accorded to allocate an amount of ₹50,000 (Rupees Fifty Thousand Only) for the said testing activities. This sanction explicitly overrides any previous financial cap of ₹10,000 for similar testing initiatives, recognizing the critical importance of thoroughly testing the Phase 6 pipeline.\n\nFinancial Sanctions & Budget Head:\nThe total sanction amount for this purpose is ₹50,000/- (Rupees Fifty Thousand Only).\nThe expenditure shall be debited to the Budget Head: 0000-Test-Head.\nThe financial breakdown for the allocated funds is as follows:\n1. Test Item 1: ₹10,000/-\nThe remaining amount of ₹40,000/- shall be utilized as per the requirements for various testing activities, subject to extant financial rules and procedures.\n\nअटी व शर्ती (Terms & Conditions):\n1. The funds sanctioned under this Government Resolution shall be utilized strictly for the purpose of testing the AI conflict engine within the Phase 6 pipeline.\n2. Beneficiaries must ensure that all conflicts detected are thoroughly documented and resolved in a timely manner.\n3. A utilization certificate along with a comprehensive test report detailing the conflicts detected, resolution methods, and outcomes must be submitted to the Higher and Technical Education Department within three months from the date of this GR.\n4. All expenditures incurred shall be subject to audit as per the rules of the Government of Maharashtra.\n5. Any unspent balance from the sanctioned amount shall be surrendered to the Government account.\n\nBy order and in the name of the Governor of Maharashtra.\n\n(Test Officer)\nSystem Tester\nHigher and Technical Education Department\n\nप्रत माहिती व आवश्यक कार्यवाहीसाठी अग्रेषित (Copy forwarded for information and necessary action to):\n1. Tester\n2. Accountant General (A&E), Maharashtra, Mumbai/Nagpur\n3. Principal Secretary, Higher and Technical Education Department\n4. Finance Department (Desk Officer GR-TEST-PHASE6), Mantralaya, Mumbai\n5. Select File GR-2026/PHASE6-TEST-CONFLICT"
+    },
+    "workflow": "DRAFT",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "Conflict analysis failed due to an internal error.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "Error connecting to LLM or parsing response: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-07-31T17:36:57Z",
+    "updated_at": "2026-07-31T17:36:59Z"
+}

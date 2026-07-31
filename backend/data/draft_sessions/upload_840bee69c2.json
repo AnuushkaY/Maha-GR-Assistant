@@ -1,0 +1,30 @@
+{
+    "draft_id": "upload_840bee69c2",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "upload_840bee69c2",
+            "department": "Finance",
+            "gr_ref_number": "GR-UPLOAD-TEST",
+            "gazette_date": "2026-08-02",
+            "language": "English",
+            "source": "upload"
+        },
+        "title": "Uploaded PDF Conflict Test",
+        "full_content": "Government of Maharashtra\nDepartment: Finance\nGR Reference: GR-UPLOAD-TEST\nSubject: Uploaded PDF Conflict Test\nDate: 2026-08-02\n\nThis is an uploaded document."
+    },
+    "workflow": "REJECTED",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "Conflict analysis failed due to an internal error.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "Error connecting to LLM or parsing response: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-07-31T17:30:55Z",
+    "updated_at": "2026-07-31T17:30:59Z"
+}

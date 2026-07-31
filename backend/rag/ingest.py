@@ -183,6 +183,7 @@ def ingest_chunks(file_path: str):
                 continue
 
             metadata = chunk.get("metadata", {})
+            metadata["status"] = "ACTIVE"
 
             embedding = get_gemini_embedding(text)
 

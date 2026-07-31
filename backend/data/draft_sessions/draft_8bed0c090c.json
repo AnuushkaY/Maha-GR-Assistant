@@ -1,0 +1,30 @@
+{
+    "draft_id": "draft_8bed0c090c",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_8bed0c090c",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/PHASE6-TEST",
+            "gazette_date": "2026-08-01",
+            "language": "English",
+            "created_at": "2026-07-31T17:30:53Z"
+        },
+        "title": "Phase 6 Conflict Detection Test Grant",
+        "full_content": "GOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\n\nSubject: Phase 6 Conflict Detection Test Grant\n\nSanction is hereby accorded to allocate Rs. 10,000 for testing.\n\nThis is a small edit to resolve conflicts."
+    },
+    "workflow": "FINALIZED",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "Conflict analysis failed due to an internal error.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "Error connecting to LLM or parsing response: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ]
+    },
+    "resolution": null,
+    "revision": 2,
+    "created_at": "2026-07-31T17:30:53Z",
+    "updated_at": "2026-07-31T17:31:15Z"
+}

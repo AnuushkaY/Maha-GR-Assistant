@@ -55,13 +55,12 @@ def _parse_gemini_json_response(text: str) -> Dict[str, Any]:
 class DraftPipeline:
 
     @staticmethod
-    def process_draft(request: DraftGRRequest, pdf_dir: str) -> Tuple[Dict[str, Any], str, Dict[str, Any]]:
+    def process_draft(request: DraftGRRequest) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """
         Executes the complete draft generation pipeline:
         1. Validates request
         2. Applies deterministic Python utilities for dates, numbers, currency, and departments
         3. Calls Gemini ONCE to generate the complete Government Resolution document
-        4. Generates PDF directly from Gemini's full output
         """
         start_time = time.time()
         draft_id = f"draft_{uuid.uuid4().hex[:10]}"
@@ -149,15 +148,8 @@ class DraftPipeline:
             warnings.append(f"Gemini service error: {str(e)}.")
             full_content = f"GOVERNMENT OF MAHARASHTRA\n{official_dept}\n\nSubject: {request.subject}\n\n{request.decision_text}"
 
-        # ----------------------------------------------------
-        # Step 3: PDF Generation Directly from Gemini Output
-        # ----------------------------------------------------
-        pdf_filename = f"{draft_id}.pdf"
-        pdf_path = os.path.join(pdf_dir, pdf_filename)
-        logger.info(f"Generating PDF directly from Gemini content at {pdf_path}...")
-        generate_gr_pdf(full_content, pdf_path, is_marathi=is_marathi)
-        logger.info("PDF generated successfully.")
-
+        # (PDF Generation removed as per Phase 6 requirements. JSON is the source of truth.)
+        
         structured_draft = {
             "metadata": {
                 "draft_id": draft_id,
@@ -178,4 +170,4 @@ class DraftPipeline:
             "language": target_lang
         }
 
-        return structured_draft, pdf_filename, meta
+        return structured_draft, meta

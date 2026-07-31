@@ -139,7 +139,7 @@ def _combine_group(group: list[dict]) -> dict:
 # ----------------------------
 # Retrieve Relevant Chunks
 # ----------------------------
-def retrieve(query: str, top_k: int = 18):
+def retrieve(query: str, top_k: int = 18, search_policy: str = "ACTIVE_ONLY"):
     """
     Retrieve the most relevant GR chunks.
 
@@ -171,11 +171,16 @@ def retrieve(query: str, top_k: int = 18):
         # Search ChromaDB (wide candidate pool)
         # ----------------------------
         n_candidates = max(top_k, 20)
+        
+        query_args = {
+            "query_embeddings": [query_embedding],
+            "n_results": n_candidates
+        }
+        
+        if search_policy == "ACTIVE_ONLY":
+            query_args["where"] = {"status": "ACTIVE"}
 
-        results = collection.query(
-            query_embeddings=[query_embedding],
-            n_results=n_candidates
-        )
+        results = collection.query(**query_args)
 
         # ----------------------------
         # No Results

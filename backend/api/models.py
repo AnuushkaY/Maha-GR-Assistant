@@ -67,8 +67,9 @@ class FinalizeGRRequest(BaseModel):
 class DraftGRResponse(BaseModel):
     draft_id: str
     structured_draft: Dict[str, Any]
-    pdf_url: str
+    pdf_url: Optional[str] = None
     metadata: Dict[str, Any]
+    conflict_report: Optional[Dict[str, Any]] = None
     warnings: List[str] = []
 
 
@@ -81,3 +82,61 @@ class FinalizeGRResponse(BaseModel):
     message: str
     chunks_ingested: int
     pdf_url: str
+
+
+# ====================================================
+# PHASE 6: CONFLICT DETECTION & RESOLUTION MODELS
+# ====================================================
+
+class ConflictItem(BaseModel):
+    conflict_id: str
+    type: str  # Direct Contradiction, Financial Inconsistency, Eligibility Inconsistency, Temporal Conflict
+    severity: str
+    confidence: float
+    existing_gr_id: str
+    existing_document: str
+    existing_department: str
+    existing_chunk_numbers: List[int]
+    existing_clause: str
+    new_clause: str
+    reason: str
+    recommended_resolution: str
+
+
+class ConflictReport(BaseModel):
+    has_conflicts: bool
+    conflict_count: int
+    summary: str
+    conflicts: List[ConflictItem]
+    missing_information: List[str]
+    warnings: List[str]
+
+
+class ConflictAnalysisResponse(BaseModel):
+    draft_id: str
+    conflict_report: ConflictReport
+    workflow_state: str
+
+
+class UploadGRRequest(BaseModel):
+    # This will typically be multipart/form-data for the file, but we can have
+    # metadata fields too. If it's purely JSON we might pass text directly.
+    # For now, defining the logical metadata we might expect.
+    department: str
+    gr_ref_number: str
+    subject: str
+    gazette_date: str
+
+
+class ResolveConflictRequest(BaseModel):
+    draft_id: str
+    resolution_option: str  # "DEPRECATE_EXISTING", "EDIT_DRAFT", "REJECT_UPLOAD"
+    conflict_id: Optional[str] = None  # If resolving specific conflict, though option usually applies to the GR
+    existing_gr_id: Optional[str] = None  # Needed if deprecating
+
+
+class ResolveConflictResponse(BaseModel):
+    draft_id: str
+    workflow_state: str
+    message: str
+
