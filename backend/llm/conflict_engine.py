@@ -96,14 +96,30 @@ def analyze_conflicts(full_content: str, candidate_chunks: List[Dict[str, Any]])
         if not _client:
             raise RuntimeError("Gemini Client not initialized.")
             
-        response = _client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.1,
-                response_mime_type="application/json"
-            )
-        )
+        response = None
+        max_retries = 3
+        backoff = 2
+        import time
+        
+        for attempt in range(max_retries):
+            try:
+                response = _client.models.generate_content(
+                    model="gemini-3.6-flash",
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.1,
+                        response_mime_type="application/json"
+                    )
+                )
+                break
+            except Exception as e:
+                if "429" in str(e) and attempt < max_retries - 1:
+                    print(f"Rate limit hit during conflict analysis. Retrying in {backoff}s... (attempt {attempt+1}/{max_retries})")
+                    time.sleep(backoff)
+                    backoff *= 2
+                else:
+                    raise e
+        
         
         # Parse the JSON response
         res_text = response.text.strip()

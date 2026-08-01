@@ -28,7 +28,7 @@ def check_conflicts(existing_chunks, generated_draft):
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.0-flash-lite",
+            model="gemini-3.6-flash",
             contents=prompt
         )
 

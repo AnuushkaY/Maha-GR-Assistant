@@ -1,0 +1,50 @@
+{
+    "draft_id": "upload_7c7b762eb2",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "upload_7c7b762eb2",
+            "department": "उच्च व तंत्र शिक्षण विभाग",
+            "gr_ref_number": "GR-2026/HTE-101",
+            "gazette_date": "३० जुलै, २०२६",
+            "language": "English",
+            "source": "upload"
+        },
+        "title": "शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक सहाय्य मंजूर करण्याबाबत.",
+        "full_content": "Government of Maharashtra\nDepartment: उच्च व तंत्र शिक्षण विभाग\nGR Reference: GR-2026/HTE-101\nSubject: शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक सहाय्य मंजूर करण्याबाबत.\nDate: ३० जुलै, २०२६\n\nThis is an uploaded document."
+    },
+    "workflow": "CONFLICT_PENDING",
+    "conflict_report": {
+        "has_conflicts": true,
+        "conflict_count": 1,
+        "summary": "The new Government Resolution draft shares an identical GR Reference Number (GR-2026/HTE-101) and subject with an existing active Government Resolution issued on July 30, 2026, without incorporating appropriate supersession or amendment language.",
+        "conflicts": [
+            {
+                "conflict_id": "CONF-2026-001",
+                "type": "Direct Contradiction",
+                "severity": "High",
+                "confidence": 0.95,
+                "existing_gr_id": "GR-2026/HTE-101",
+                "existing_document": "GR_draft_ca18231786.pdf",
+                "existing_department": "उच्च व तंत्र शिक्षण विभाग",
+                "existing_chunk_numbers": [
+                    1,
+                    2
+                ],
+                "existing_clause": "शासन निर्णय क्रमांक: GR-2026/HTE-101 दिनांक: ३० जुलै, २०२६ विषय: शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक साहाय्य मंजूर करण्याबाबत.",
+                "new_clause": "GR Reference: GR-2026/HTE-101 Subject: शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक सहाय्य मंजूर करण्याबाबत. Date: ३० जुलै, २०२६",
+                "reason": "The newly generated GR uses the same reference number GR-2026/HTE-101 and issue date as an existing active GR, creating a duplicate issuance conflict without indicating whether it modifies or supersedes the prior document.",
+                "recommended_resolution": "Assign a distinct GR Reference Number to the new GR or include an explicit clause stating that it supersedes or amends GR-2026/HTE-101 dated 30 July 2026."
+            }
+        ],
+        "missing_information": [
+            "Full text content of the new GR body was not provided in detail beyond summary metadata."
+        ],
+        "warnings": [
+            "Multiple active drafts with reference number GR-2026/HTE-101 exist in the database."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-01T11:51:32Z",
+    "updated_at": "2026-08-01T11:51:45Z"
+}

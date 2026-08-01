@@ -1,0 +1,30 @@
+{
+    "draft_id": "draft_d63c9d9390",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_d63c9d9390",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/PHASE6-TEST",
+            "gazette_date": "2026-08-01",
+            "language": "English",
+            "created_at": "2026-08-01T10:57:58Z"
+        },
+        "title": "Phase 6 Conflict Detection Test Grant",
+        "full_content": "GOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nHutatma Rajguru Chowk, Madam Cama Road, Mantralaya, Mumbai - 400 032\n\nDate: August 01, 2026\n\nGOVERNMENT RESOLUTION NO.: GR-2026/PHASE6-TEST\n\nSUBJECT: Phase 6 Conflict Detection Test Grant\n\nPREAMBLE:\nTesting the newly implemented Phase 6 pipeline is critical to verifying system stability, operational readiness, and overall reliability. To achieve the core policy objective of testing the AI conflict engine, it is necessary to provide administrative authorization and financial allocation for testing procedures. The target beneficiaries for this initiative are System Administrators tasked with system verification.\n\nAfter due consideration, the Government of Maharashtra has decided to issue the following Government Resolution.\n\nGOVERNMENT DECISION:\n1. Sanction is hereby accorded to allocate Rs. 10,000/- (Rupees Ten Thousand Only) for testing the AI conflict engine under the Phase 6 pipeline.\n2. Target Beneficiaries: System Administrators.\n3. Eligibility Criteria: Beneficiaries must be actively engaged in testing the system.\n\nFINANCIAL PROVISIONS & BUDGET HEAD:\n1. Total Sanctioned Amount: ₹10,000/- (Rupees Ten Thousand Only).\n2. The expenditure involved shall be debited to the Budget Head: '0000-Test-Head'.\n3. The detailed financial breakdown is provided in Appendix A appended to this resolution.\n\nTERMS AND CONDITIONS:\n1. System Administrators must resolve conflicts detected during the testing phase.\n2. The allocated funds shall be utilized strictly for the approved test activities.\n3. All necessary technical reports and logs shall be maintained for audit purposes.\n\nBy order of the test environment.\n\n\n(Test Officer)\nSystem Tester\nHigher and Technical Education Department\nGovernment of Maharashtra\n\nCopy forwarded for information and necessary action to:\n1. Tester\n2. Guard File / Select File\n\n--------------------------------------------------------------------------------\n\nAPPENDIX A\nFinancial Breakdown\n\nSr. No. | Particulars   | Amount (₹)\n-----------------------------------------\n1.      | Test Item 1   | ₹10,000\n-----------------------------------------\nTotal Amount:            | ₹10,000 (Rupees Ten Thousand Only)"
+    },
+    "workflow": "DRAFT",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "No conflicts or inconsistencies detected. The proposed Government Resolution (GR-2026/PHASE6-TEST) aligns completely with existing active GRs regarding budget head allocation (0000-Test-Head), financial sanction amount (₹10,000), target beneficiaries (System Administrators), and execution timelines.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "The new GR uses non-standard issuing phrasing ('By order of the test environment') compared to the standard Maharashtra Government formula ('By order and in the name of the Governor of Maharashtra')."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-01T10:57:58Z",
+    "updated_at": "2026-08-01T10:58:23Z"
+}

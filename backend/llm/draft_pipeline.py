@@ -55,7 +55,7 @@ def _parse_gemini_json_response(text: str) -> Dict[str, Any]:
 class DraftPipeline:
 
     @staticmethod
-    def process_draft(request: DraftGRRequest) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    def process_draft(request: DraftGRRequest) -> Tuple[Dict[str, Any], Dict[str, Any], list]:
         """
         Executes the complete draft generation pipeline:
         1. Validates request
@@ -132,10 +132,25 @@ class DraftPipeline:
             if not _client:
                 raise RuntimeError("Gemini Client not initialized.")
 
-            response = _client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=prompt
-            )
+            response = None
+            max_retries = 3
+            backoff = 2
+            
+            for attempt in range(max_retries):
+                try:
+                    response = _client.models.generate_content(
+                        model="gemini-3.6-flash",
+                        contents=prompt
+                    )
+                    break
+                except Exception as e:
+                    if "429" in str(e) and attempt < max_retries - 1:
+                        logger.warning(f"Rate limit hit during draft generation. Retrying in {backoff}s...")
+                        time.sleep(backoff)
+                        backoff *= 2
+                    else:
+                        raise e
+
             gemini_duration = time.time() - gemini_start
             logger.info(f"Gemini document generation completed in {gemini_duration:.2f}s")
 
@@ -170,4 +185,4 @@ class DraftPipeline:
             "language": target_lang
         }
 
-        return structured_draft, meta
+        return structured_draft, meta, warnings

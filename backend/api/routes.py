@@ -176,6 +176,8 @@ def generate(request: GenerateRequest):
             "warnings": warnings
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("\n========== ERROR ==========")
         traceback.print_exc()
@@ -196,7 +198,7 @@ def create_draft_gr(request: DraftGRRequest):
     try:
         logger.info("POST /draft-gr endpoint called.")
 
-        structured_draft, meta = DraftPipeline.process_draft(request)
+        structured_draft, meta, draft_warnings = DraftPipeline.process_draft(request)
         draft_id = structured_draft["metadata"]["draft_id"]
         
         # 1. Create Draft Session
@@ -219,9 +221,11 @@ def create_draft_gr(request: DraftGRRequest):
             "pdf_url": None,
             "metadata": meta,
             "conflict_report": conflict_report,
-            "warnings": []
+            "warnings": draft_warnings
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error processing /draft-gr: {e}")
         traceback.print_exc()
@@ -269,10 +273,18 @@ def finalize_draft_gr(request: FinalizeGRRequest):
         pdf_url = build_pdf_url(dept, doc_filename)
 
         # Chunk & Embed with status=ACTIVE
+        if not full_doc_text or not str(full_doc_text).strip():
+            raise HTTPException(status_code=400, detail="Draft content is empty. Cannot finalize and ingest an empty document.")
+
         chunks = create_chunks(full_doc_text)
+        if not chunks:
+            raise HTTPException(status_code=400, detail="Failed to create chunks from the draft content. Ingestion aborted.")
+
         batch_ids, batch_docs, batch_embeddings, batch_metadatas = [], [], [], []
 
         for i, chunk_text in enumerate(chunks, start=1):
+            if not chunk_text or not str(chunk_text).strip():
+                continue
             chunk_id = f"{gr_id}_chunk_{i}"
             embedding = get_gemini_embedding(chunk_text)
             batch_ids.append(chunk_id)
@@ -287,6 +299,9 @@ def finalize_draft_gr(request: FinalizeGRRequest):
                 "source": final_pdf_path,
                 "status": "ACTIVE"
             })
+
+        if not batch_embeddings:
+            raise HTTPException(status_code=400, detail="Expected Embeddings to be non-empty list or numpy array, got []. No valid text chunks to embed.")
 
         collection.upsert(
             ids=batch_ids,
@@ -323,6 +338,8 @@ def finalize_draft_gr(request: FinalizeGRRequest):
             "pdf_url": pdf_url
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error in /draft-gr/finalize: {e}")
         traceback.print_exc()

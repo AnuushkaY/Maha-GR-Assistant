@@ -418,10 +418,25 @@ def generate_answer(query, retrieved_chunks):
         # ---------------------------------------
         # Gemini Generation
         # ---------------------------------------
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
+        response = None
+        max_retries = 3
+        backoff = 2
+        import time
+        
+        for attempt in range(max_retries):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.6-flash",
+                    contents=prompt
+                )
+                break
+            except Exception as e:
+                if "429" in str(e) and attempt < max_retries - 1:
+                    print(f"Rate limit hit during generation. Retrying in {backoff}s... (attempt {attempt+1}/{max_retries})")
+                    time.sleep(backoff)
+                    backoff *= 2
+                else:
+                    raise e
 
         print("\n========== RAW GEMINI RESPONSE ==========\n")
         print(response.text)
@@ -584,10 +599,25 @@ def generate_draft(query, retrieved_chunks, language="English"):
         # ---------------------------------------
         # Gemini Generation
         # ---------------------------------------
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
+        response = None
+        max_retries = 3
+        backoff = 2
+        import time
+        
+        for attempt in range(max_retries):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.6-flash",
+                    contents=prompt
+                )
+                break
+            except Exception as e:
+                if "429" in str(e) and attempt < max_retries - 1:
+                    print(f"Rate limit hit during draft generation. Retrying in {backoff}s... (attempt {attempt+1}/{max_retries})")
+                    time.sleep(backoff)
+                    backoff *= 2
+                else:
+                    raise e
 
         print("\n========== RAW GEMINI RESPONSE ==========\n")
         print(response.text)
