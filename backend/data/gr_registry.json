@@ -154,5 +154,18 @@
         "superseded_by": null,
         "created_at": "2026-08-01T11:40:55Z",
         "updated_at": "2026-08-01T11:40:55Z"
+    },
+    {
+        "gr_id": "GR_draft_c1cfd2c732",
+        "status": "ACTIVE",
+        "version": 1,
+        "department": "उच्च व तंत्र शिक्षण विभाग",
+        "date": "३० जुलै, २०२६",
+        "pdf_path": "C:\\Users\\SHREYA\\OneDrive\\ドキュメント\\engineering books FY\\sem5\\VJTI_hack\\Maha-GR-Assistant\\backend\\api\\..\\data\\pdfs\\उच्च व तंत्र शिक्षण विभाग\\GR_draft_c1cfd2c732.pdf",
+        "json_path": "C:\\Users\\SHREYA\\OneDrive\\ドキュメント\\engineering books FY\\sem5\\VJTI_hack\\Maha-GR-Assistant\\backend\\api\\..\\data\\finalized_grs\\GR_draft_c1cfd2c732.json",
+        "supersedes": null,
+        "superseded_by": null,
+        "created_at": "2026-08-01T13:01:43Z",
+        "updated_at": "2026-08-01T13:01:43Z"
     }
 ]
