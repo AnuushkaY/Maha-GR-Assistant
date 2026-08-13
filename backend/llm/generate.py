@@ -365,6 +365,47 @@ def _enforce_summary_length(summary: str, max_words: int = 35) -> str:
     # so hard-cut at the word boundary as a last resort.
     return " ".join(words[:max_words]) + "..."
 
+def _normalize_supporting_clauses(raw_clauses) -> list[str]:
+    """
+    Gemini's supporting_clauses shape is not reliable - despite the
+    prompt asking for a plain array, Gemini sometimes returns objects
+    like {"clause_number": ..., "clause_text": ...} instead of plain
+    strings. This coerces whatever shape comes back into a flat list
+    of strings so the API response model never breaks.
+    """
+
+    if not isinstance(raw_clauses, list):
+        return []
+
+    normalized = []
+
+    for item in raw_clauses:
+
+        if isinstance(item, str):
+            normalized.append(item)
+
+        elif isinstance(item, dict):
+            # Try the most likely text-bearing keys, in order of
+            # preference. Fall back to stringifying the whole dict
+            # only if nothing recognizable is found, so we never
+            # silently drop content.
+            text = (
+                item.get("clause_text")
+                or item.get("clause")
+                or item.get("text")
+                or None
+            )
+
+            if text:
+                normalized.append(str(text))
+            else:
+                normalized.append(str(item))
+
+        else:
+            normalized.append(str(item))
+
+    return normalized
+
 
 # ---------------------------------------
 # Generate Answer (Phase 2/3 - Q&A over existing GRs)
@@ -426,7 +467,7 @@ def generate_answer(query, retrieved_chunks):
         for attempt in range(max_retries):
             try:
                 response = client.models.generate_content(
-                    model="gemini-3.6-flash",
+                    model="gemini-3.5-flash-lite",
                     contents=prompt
                 )
                 break
@@ -464,6 +505,10 @@ def generate_answer(query, retrieved_chunks):
         answer["summary"] = _enforce_summary_length(
             answer.get("summary", ""),
             max_words=35
+        )
+
+        answer["supporting_clauses"] = _normalize_supporting_clauses(
+            answer.get("supporting_clauses", [])
         )
 
         return answer
@@ -607,7 +652,7 @@ def generate_draft(query, retrieved_chunks, language="English"):
         for attempt in range(max_retries):
             try:
                 response = client.models.generate_content(
-                    model="gemini-3.6-flash",
+                    model="gemini-3.5-flash-lite",
                     contents=prompt
                 )
                 break

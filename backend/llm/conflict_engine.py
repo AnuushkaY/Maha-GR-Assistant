@@ -97,14 +97,14 @@ def analyze_conflicts(full_content: str, candidate_chunks: List[Dict[str, Any]])
             raise RuntimeError("Gemini Client not initialized.")
             
         response = None
-        max_retries = 3
-        backoff = 2
+        max_retries = 5
+        backoff = 5
         import time
         
         for attempt in range(max_retries):
             try:
                 response = _client.models.generate_content(
-                    model="gemini-3.6-flash",
+                    model="gemini-3.5-flash-lite",
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         temperature=0.1,

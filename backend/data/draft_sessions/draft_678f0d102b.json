@@ -1,0 +1,30 @@
+{
+    "draft_id": "draft_678f0d102b",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_678f0d102b",
+            "department": "उच्च व तंत्र शिक्षण विभाग",
+            "gr_ref_number": "GR-2026/ED-404/TAB-10",
+            "gazette_date": "२९ जुलै, २०२६",
+            "language": "Marathi",
+            "created_at": "2026-08-03T13:35:51Z"
+        },
+        "title": "कृत्रिम बुद्धिमत्ता संशोधन केंद्रासाठी अनुदान मंजुरी",
+        "full_content": "कृत्रिम बुद्धिमत्ता संशोधन केंद्रासाठी अनुदान मंजुरी\nजाहीर करणेबाबत...\n\nमहाराष्ट्र शासन\nउच्च व तंत्र शिक्षण विभाग\nशासन निर्णय क्र. GR-2026/ED-404/TAB-10\nहुतात्मा राजगुरू चौक, मादाम कामा मार्ग\nमंत्रालय, मुंबई-४०० ०३२.\nदिनांक: २९ जुलै, २०२६\n\nवाचा -\n१. शासन निर्णय क्रमांक: GR-2026/ED-404/TAB-10\n\nप्रस्तावना:-\nIn accordance with the State Innovation Policy 2026, government institutions require financial support for AI infrastructure.\n\nशासन निर्णय:-\n१. Sanction is hereby accorded to allocate Rs. 50,00,000 for setting up AI Research Labs.\n२. Funds must be utilized before March 31, 2027.\n३. Quarterly utilization certificates must be submitted to the Directorate.\n\n| अ. क्र. | तपशील | रक्कम |\n|---|---|---|\n| १ | High Performance GPU Servers | ₹३५,००,००० |\n| २ | Lab Software Licences | ₹१५,००,००० |\n८. सदरचा शासन निर्णय, महाराष्ट्र शासनाच्या www.maharashtra.gov.in या संकेतस्थळावर उपलब्ध करण्यात आला असून त्याचा संगणक संकेत क्रमांक २०२६०त्२४१४२००६०४०६ असा आहे. हा आदेश डिजिटल स्वाक्षरीने साक्षांकित करुन काढण्यात येत आहे.\n\nमहाराष्ट्राचे राज्यपाल यांच्या आदेशानुसार व नावाने,\n\n(राजेश कुमार)\nJoint Secretary to Government, महाराष्ट्र शासन\n\nप्रत,\n१. Director of Technical Education, M.S. Mumbai\n२. Accountant General (A&E), Maharashtra I/II\n३. Finance Department, Mantralaya, Mumbai"
+    },
+    "workflow": "DRAFT",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "Conflict analysis failed due to an internal error.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "Error connecting to LLM or parsing response: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-03T13:35:51Z",
+    "updated_at": "2026-08-03T13:35:54Z"
+}

@@ -183,7 +183,13 @@ def ingest_chunks(file_path: str):
                 continue
 
             metadata = chunk.get("metadata", {})
-            metadata["status"] = "ACTIVE"
+
+            # Only default to ACTIVE if the upstream generator hasn't
+            # already set a status (e.g. a GR marked superseded/amended).
+            # Previously this unconditionally overwrote status -> ACTIVE
+            # for every chunk, which would have clobbered any lifecycle
+            # metadata your pipeline sets.
+            metadata.setdefault("status", "ACTIVE")
 
             embedding = get_gemini_embedding(text)
 
@@ -249,7 +255,7 @@ if __name__ == "__main__":
     else:
         json_path = os.path.join(
             os.path.dirname(__file__),
-            "../data/chunks/all_chunks.json"
+            "..", "data", "chunks", "all_chunks.json"
         )
 
     ingest_chunks(json_path)

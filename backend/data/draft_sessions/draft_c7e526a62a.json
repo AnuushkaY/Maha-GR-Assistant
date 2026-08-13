@@ -1,0 +1,70 @@
+{
+    "draft_id": "draft_c7e526a62a",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_c7e526a62a",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/HTE-101",
+            "gazette_date": "३० जुलै, २०२६",
+            "language": "English",
+            "created_at": "2026-08-03T13:46:38Z"
+        },
+        "title": "Government Resolution regarding financial assistance for research laboratories in Government Engineering Colleges",
+        "full_content": "                                                            Sanction of financial assistance for\n                                                            research laboratories in Government\n                                                            Engineering Colleges in Maharashtra.\n\nGOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nGovernment Resolution No.: GR-2026/HTE-101\nHutatma Rajguru Chowk, Main Building, 2nd Floor,\nMantralaya, Mumbai - 400 032.\nDate: 30th July, 2026\n\nRead :-\n(1) Letter / Proposal submitted by the Directorate of Technical Education, Maharashtra State, Mumbai.\n(2) Budgetary Allocations under the Technical Education Scheme for the Financial Year 2026-27.\n\nPreamble :-\nTo strengthen the higher education infrastructure across the state and to provide state-of-the-art research facilities to students, faculty, and researchers, it is imperative to equip research laboratories in recognized Government Engineering Colleges with modern equipment and updated software licenses. Upgrading these laboratories will significantly boost research capabilities and academic quality in engineering institutions across Maharashtra. Accordingly, the proposal for sanctioning financial assistance for research laboratories was under the active consideration of the Government.\n\nGOVERNMENT RESOLUTION:-\n1. Financial assistance amounting to a total of ₹45,00,000/- (Rupees Forty-Five Lakh Only) is hereby sanctioned for the development and strengthening of research laboratories in recognized Government Engineering Colleges under the Higher and Technical Education Department, Government of Maharashtra.\n\n2. The detailed financial breakdown of the sanctioned grant is as follows:\n\n| Sr. No. | Particulars | Amount (Rs.) |\n| :--- | :--- | :--- |\n| 1 | Laboratory Equipment | 30,00,000 |\n| 2 | Software Licenses | 15,00,000 |\n| | **Total** | **45,00,000** |\n\n3. The expenditure towards this provision shall be debited to the following Budget Head:\n   ** Budget Head: 2203 - Technical Education, (202)(00)(01) Laboratory Strengthening **\n\n4. Terms and Conditions:\n   (i) Funds sanctioned under this order shall be utilized solely for the purchase of specified research laboratory equipment and required software licenses.\n   (ii) It shall be mandatory to carry out all procurement processes through the official e-Tendering portal following the prescribed government procurement policy.\n   (iii) An official Utilization Certificate must be submitted to the Government after obtaining the necessary audit approval from the competent authority in accordance with standard rules.\n\n5. This Government Resolution is available on the website of Government of Maharashtra www.maharashtra.gov.in with computer code 202607151544127903. This order is issued under digital signature.\n\nBy order and in the name of the Governor of Maharashtra,\n\n(Dilip V. Jagtap)\nDeputy Secretary, Government of Maharashtra\n\nCopy to:\n1. Principal Secretary, Higher and Technical Education Department, Mantralaya, Mumbai.\n2. Finance Department, Mantralaya, Mumbai.\n3. Director, Directorate of Technical Education, Maharashtra State, Mumbai.\n4. Concerned Government Engineering Colleges.\n5. Guard File / Select File."
+    },
+    "workflow": "CONFLICT_PENDING",
+    "conflict_report": {
+        "has_conflicts": true,
+        "conflict_count": 2,
+        "summary": "The conflict analysis identified significant financial inconsistencies between the new draft GR and existing active GR records sharing the same GR Number (GR-2026/HTE-101) and date (30th July, 2026). While the new draft GR sanctions ₹45,00,000/- for research laboratory strengthening, existing versions (GR_draft_279a3d0fbd.pdf and GR_draft_4478fe3b31.pdf) sanction only ₹4,50,000/-.",
+        "conflicts": [
+            {
+                "conflict_id": "CONF-2026-HTE-101-01",
+                "type": "Financial Inconsistency",
+                "severity": "High",
+                "confidence": 0.95,
+                "existing_gr_id": "GR_draft_279a3d0fbd.pdf",
+                "existing_document": "GR_draft_279a3d0fbd.pdf",
+                "existing_department": "Higher and Technical Education Department",
+                "existing_chunk_numbers": [
+                    1,
+                    2,
+                    3
+                ],
+                "existing_clause": "In pursuance of the preamble stated above, the Government hereby accords sanction for financial assistance amounting to ₹4,50,000/- (Rupees Four Lakh Fifty Thousand Only) for the development and upgradation of research laboratories in recognized Government Engineering Colleges under the Higher and Technical Education Department.",
+                "new_clause": "1. Financial assistance amounting to a total of ₹45,00,000/- (Rupees Forty-Five Lakh Only) is hereby sanctioned for the development and strengthening of research laboratories in recognized Government Engineering Colleges under the Higher and Technical Education Department, Government of Maharashtra.",
+                "reason": "The active existing GR under the identical GR number (GR-2026/HTE-101) specifies a financial sanction of ₹4,50,000/- (₹3,00,000 for equipment and ₹1,50,000 for software), whereas the new GR sanctions ₹45,00,000/- (₹30,00,000 for equipment and ₹15,00,000 for software), creating a 10-fold discrepancy in budget allocation.",
+                "recommended_resolution": "Confirm the approved budget allocation with the Finance Department and reissue the GR with the correct financial figures and computer code."
+            },
+            {
+                "conflict_id": "CONF-2026-HTE-101-02",
+                "type": "Financial Inconsistency",
+                "severity": "High",
+                "confidence": 0.95,
+                "existing_gr_id": "GR_draft_4478fe3b31.pdf",
+                "existing_document": "GR_draft_4478fe3b31.pdf",
+                "existing_department": "उच्च व तंत्र शिक्षण विभाग",
+                "existing_chunk_numbers": [
+                    1,
+                    2
+                ],
+                "existing_clause": "उच्च व तंत्र शिक्षण विभागांतर्गत मान्यताप्राप्त शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांच्या विकासासाठी एकूण रु. ४,५०,०००/- (रु. चार लाख पन्नास हजार रुपये फक्त) इतके आर्थिक सहाय्य मंजूर करण्यात येत आहे.",
+                "new_clause": "1. Financial assistance amounting to a total of ₹45,00,000/- (Rupees Forty-Five Lakh Only) is hereby sanctioned for the development and strengthening of research laboratories in recognized Government Engineering Colleges under the Higher and Technical Education Department, Government of Maharashtra.",
+                "reason": "The existing Marathi GR draft under the same reference number specifies a total sanction of ₹4,50,000/- (Four Lakh Fifty Thousand Rupees), directly contradicting the ₹45,00,000/- (Forty-Five Lakh Rupees) sanctioned in the new GR draft.",
+                "recommended_resolution": "Align language versions and ensure that both Marathi and English documents reflect the correct sanctioned figure of ₹45,00,000/- before final publication."
+            }
+        ],
+        "missing_information": [
+            "Specific list of eligible Government Engineering Colleges intended to receive the funds",
+            "Clear demarcation between general research laboratory funds and specialized AI research laboratory grants mentioned in GR_draft_b67a88a805.pdf"
+        ],
+        "warnings": [
+            "Multiple drafts exist under the same GR Number (GR-2026/HTE-101) with differing computer codes and financial figures.",
+            "Ensure standard computer code generation is unique per issued GR document."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-03T13:46:38Z",
+    "updated_at": "2026-08-03T13:46:52Z"
+}

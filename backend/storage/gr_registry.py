@@ -42,14 +42,18 @@ class GRRegistry:
                 return
 
         now = time.strftime("%Y-%m-%dT%H:%M:%SZ")
+        backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        rel_pdf = os.path.relpath(pdf_path, backend_dir) if os.path.isabs(pdf_path) else pdf_path
+        rel_json = os.path.relpath(json_path, backend_dir) if os.path.isabs(json_path) else json_path
+
         entry = {
             "gr_id": gr_id,
             "status": "ACTIVE",
             "version": 1,
             "department": department,
             "date": date,
-            "pdf_path": pdf_path,
-            "json_path": json_path,
+            "pdf_path": rel_pdf.replace("\\", "/"),
+            "json_path": rel_json.replace("\\", "/"),
             "supersedes": supersedes,
             "superseded_by": None,
             "created_at": now,

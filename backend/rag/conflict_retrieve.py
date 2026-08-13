@@ -33,7 +33,12 @@ def retrieve_conflict_candidates(query: str, top_k: int = 15):
     try:
         query_embedding = get_gemini_embedding(query)
 
-        n_candidates = max(top_k, 20)
+        total_docs = collection.count()
+        if total_docs == 0:
+            print("No documents in collection for conflict detection.")
+            return []
+
+        n_candidates = min(top_k, total_docs)
 
         # Ensure we only fetch ACTIVE GRs for conflict detection
         results = collection.query(

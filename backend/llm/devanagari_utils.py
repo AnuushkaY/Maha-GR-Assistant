@@ -25,22 +25,23 @@ _WESTERN_TO_DEVANAGARI = str.maketrans(
 
 def to_devanagari_digits(text: str) -> str:
     """
-    Converts all Western digits inside a string into
-    Devanagari digits.
-
-    Examples
-    --------
-    "12345"
-        -> "१२३४५"
-
-    "AI Lab 2026"
-        -> "AI Lab २०२६"
+    Converts all Western digits inside a string into Devanagari digits.
     """
-
     if text is None:
         return ""
-
     return str(text).translate(_WESTERN_TO_DEVANAGARI)
+
+
+_DEVANAGARI_TO_WESTERN = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def to_western_digits(text: str) -> str:
+    """
+    Converts all Devanagari digits inside a string into Western digits.
+    """
+    if text is None:
+        return ""
+    return str(text).translate(_DEVANAGARI_TO_WESTERN)
 
 
 # ============================================================
@@ -152,103 +153,56 @@ _MARATHI_MONTHS = {
 }
 
 
+_ENGLISH_MONTHS = {
+    1: "January", 2: "February", 3: "March", 4: "April",
+    5: "May", 6: "June", 7: "July", 8: "August",
+    9: "September", 10: "October", 11: "November", 12: "December"
+}
+
+
 # ============================================================
 # Date Formatting
 # ============================================================
 
 def format_date_marathi(date_value) -> str:
-    """
-    Converts dates into official Marathi format.
-
-    Supported Inputs
-    ----------------
-    datetime.date
-
-    datetime.datetime
-
-    YYYY-MM-DD
-
-    DD/MM/YYYY
-
-    Examples
-    --------
-    "2026-07-26"
-
-        ->
-
-    "२६ जुलै, २०२६"
-    """
-
+    """Converts dates into official Marathi format (e.g. '२६ जुलै, २०२६')."""
     if not date_value:
         return ""
 
-    day = None
-    month = None
-    year = None
-
-    # ---------------------------------------
-    # datetime/date object
-    # ---------------------------------------
-
-    if isinstance(date_value, (date, datetime)):
-
-        day = date_value.day
-        month = date_value.month
-        year = date_value.year
-
-    else:
-
-        text = str(date_value).strip()
-
-        # YYYY-MM-DD
-
-        if (
-            len(text) == 10
-            and text[4] == "-"
-            and text[7] == "-"
-        ):
-
-            y, m, d = text.split("-")
-
-            if (
-                y.isdigit()
-                and m.isdigit()
-                and d.isdigit()
-            ):
-
-                year = int(y)
-                month = int(m)
-                day = int(d)
-
-        # DD/MM/YYYY
-
-        elif "/" in text:
-
-            pieces = text.split("/")
-
-            if (
-                len(pieces) == 3
-                and all(piece.isdigit() for piece in pieces)
-            ):
-
-                day = int(pieces[0])
-                month = int(pieces[1])
-                year = int(pieces[2])
-
-    # Parsing failed
-
-    if (
-        day is None
-        or month not in _MARATHI_MONTHS
-        or year is None
-    ):
+    day, month, year = _parse_date_components(date_value)
+    if day is None or month not in _MARATHI_MONTHS or year is None:
         return str(date_value)
 
-    return (
-        f"{to_devanagari_digits(day)} "
-        f"{_MARATHI_MONTHS[month]}, "
-        f"{to_devanagari_digits(year)}"
-    )
+    return f"{to_devanagari_digits(day)} {_MARATHI_MONTHS[month]}, {to_devanagari_digits(year)}"
+
+
+def format_date_english(date_value) -> str:
+    """Converts dates into official English format (e.g. '26 July 2026')."""
+    if not date_value:
+        return ""
+
+    day, month, year = _parse_date_components(date_value)
+    if day is None or month not in _ENGLISH_MONTHS or year is None:
+        return str(date_value)
+
+    return f"{day} {_ENGLISH_MONTHS[month]} {year}"
+
+
+def _parse_date_components(date_value):
+    if isinstance(date_value, (date, datetime)):
+        return date_value.day, date_value.month, date_value.year
+
+    text = str(date_value).strip()
+    if len(text) == 10 and text[4] == "-" and text[7] == "-":
+        y, m, d = text.split("-")
+        if y.isdigit() and m.isdigit() and d.isdigit():
+            return int(d), int(m), int(y)
+    elif "/" in text:
+        pieces = text.split("/")
+        if len(pieces) == 3 and all(p.isdigit() for p in pieces):
+            return int(pieces[0]), int(pieces[1]), int(pieces[2])
+
+    return None, None, None
 
 
 # ============================================================
@@ -259,19 +213,9 @@ def format_gr_reference_code(code: str) -> str:
     """
     Government Resolution reference numbers are official
     identifiers and should NEVER be translated or reformatted.
-
-    Example
-    -------
-    GR-0526/PRA-61/14-A
-
-    remains
-
-    GR-0526/PRA-61/14-A
     """
-
     if code is None:
         return ""
-
     return str(code)
 
 
@@ -288,11 +232,27 @@ DEPARTMENT_LOOKUP = {
         "en": "Higher and Technical Education Department",
         "mr": "उच्च व तंत्र शिक्षण विभाग"
     },
+    "higher and technical education department": {
+        "en": "Higher and Technical Education Department",
+        "mr": "उच्च व तंत्र शिक्षण विभाग"
+    },
+    "उच्च व तंत्र शिक्षण विभाग": {
+        "en": "Higher and Technical Education Department",
+        "mr": "उच्च व तंत्र शिक्षण विभाग"
+    },
     "rural development": {
         "en": "Rural Development Department",
         "mr": "ग्राम विकास विभाग"
     },
+    "ग्राम विकास विभाग": {
+        "en": "Rural Development Department",
+        "mr": "ग्राम विकास विभाग"
+    },
     "finance": {
+        "en": "Finance Department",
+        "mr": "वित्त विभाग"
+    },
+    "वित्त विभाग": {
         "en": "Finance Department",
         "mr": "वित्त विभाग"
     },
@@ -304,6 +264,10 @@ DEPARTMENT_LOOKUP = {
         "en": "Revenue and Forest Department",
         "mr": "महसूल व वन विभाग"
     },
+    "महसूल व वन विभाग": {
+        "en": "Revenue and Forest Department",
+        "mr": "महसूल व वन विभाग"
+    },
     "health": {
         "en": "Public Health Department",
         "mr": "सार्वजनिक आरोग्य विभाग"
@@ -312,7 +276,15 @@ DEPARTMENT_LOOKUP = {
         "en": "Public Health Department",
         "mr": "सार्वजनिक आरोग्य विभाग"
     },
+    "सार्वजनिक आरोग्य विभाग": {
+        "en": "Public Health Department",
+        "mr": "सार्वजनिक आरोग्य विभाग"
+    },
     "agriculture": {
+        "en": "Agriculture, Animal Husbandry, Dairy Development and Fisheries Department",
+        "mr": "कृषी, पशुसंवर्धन, दुग्धव्यवसाय विकास व मत्स्यव्यवसाय विभाग"
+    },
+    "कृषी, पशुसंवर्धन, दुग्धव्यवसाय विकास व मत्स्यव्यवसाय विभाग": {
         "en": "Agriculture, Animal Husbandry, Dairy Development and Fisheries Department",
         "mr": "कृषी, पशुसंवर्धन, दुग्धव्यवसाय विकास व मत्स्यव्यवसाय विभाग"
     },
@@ -320,7 +292,15 @@ DEPARTMENT_LOOKUP = {
         "en": "School Education and Sports Department",
         "mr": "शालेय शिक्षण व क्रीडा विभाग"
     },
+    "शालेय शिक्षण व क्रीडा विभाग": {
+        "en": "School Education and Sports Department",
+        "mr": "शालेय शिक्षण व क्रीडा विभाग"
+    },
     "law and judiciary": {
+        "en": "Law and Judiciary Department",
+        "mr": "विधी व न्याय विभाग"
+    },
+    "विधी व न्याय विभाग": {
         "en": "Law and Judiciary Department",
         "mr": "विधी व न्याय विभाग"
     },
@@ -328,7 +308,15 @@ DEPARTMENT_LOOKUP = {
         "en": "Water Resources Department",
         "mr": "जलसंपदा विभाग"
     },
+    "जलसंपदा विभाग": {
+        "en": "Water Resources Department",
+        "mr": "जलसंपदा विभाग"
+    },
     "industries": {
+        "en": "Industries, Energy and Labour Department",
+        "mr": "उद्योग, ऊर्जा व कामगार विभाग"
+    },
+    "उद्योग, ऊर्जा व कामगार विभाग": {
         "en": "Industries, Energy and Labour Department",
         "mr": "उद्योग, ऊर्जा व कामगार विभाग"
     },
@@ -336,7 +324,23 @@ DEPARTMENT_LOOKUP = {
         "en": "Urban Development Department",
         "mr": "नगर विकास विभाग"
     },
+    "नगर विकास विभाग": {
+        "en": "Urban Development Department",
+        "mr": "नगर विकास विभाग"
+    },
+    "food, civil supplies and consumer protection": {
+        "en": "Food, Civil Supplies and Consumer Protection Department",
+        "mr": "अन्न, नागरी पुरवठा व ग्राहक संरक्षण विभाग"
+    },
+    "अन्न, नागरी पुरवठा व ग्राहक संरक्षण विभाग": {
+        "en": "Food, Civil Supplies and Consumer Protection Department",
+        "mr": "अन्न, नागरी पुरवठा व ग्राहक संरक्षण विभाग"
+    },
     "general administration": {
+        "en": "General Administration Department",
+        "mr": "सामान्य प्रशासन विभाग"
+    },
+    "सामान्य प्रशासन विभाग": {
         "en": "General Administration Department",
         "mr": "सामान्य प्रशासन विभाग"
     }
@@ -346,7 +350,7 @@ DEPARTMENT_LOOKUP = {
 def get_official_department_name(dept_name: str, language: str = "English") -> str:
     """
     Looks up the official Maharashtra Government Department name in the
-    target language ("English" or "Marathi").
+    target language ("English" or "Marathi"). Never concatenates duplicate suffix.
     """
     if not dept_name:
         return "General Administration Department" if language == "English" else "सामान्य प्रशासन विभाग"
@@ -367,7 +371,9 @@ def get_official_department_name(dept_name: str, language: str = "English") -> s
     if lang_code == "mr":
         return f"{dept_name} विभाग" if not dept_name.endswith("विभाग") else dept_name
     else:
-        return f"{dept_name} Department" if not dept_name.lower().endswith("department") else dept_name
+        # Strip Devanagari 'विभाग' if present
+        clean_dept = dept_name.replace("विभाग", "").strip()
+        return f"{clean_dept} Department" if not clean_dept.lower().endswith("department") else clean_dept
 
 
 # ============================================================
@@ -491,6 +497,9 @@ _COMMON_NAMES_TRANSLITERATION = {
     "anita joshi": "अनिता जोशी",
     "vijay kadam": "विजय कदम",
     "prakash mehta": "प्रकाश मेहता",
+    "vinod vishwanath chaudhari": "विनोद विश्वनाथ चौधरी",
+    "sandeep chimanrao londhe": "संदीप चिमणराव लोंढे",
+    "dilip v. jagtap": "दिलीप व. जगताप",
 }
 
 

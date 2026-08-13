@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import shutil
 import traceback
 import uuid
@@ -21,7 +22,7 @@ from api.models import (
 )
 from llm.draft_pipeline import DraftPipeline
 from llm.generate import generate_draft, generate_answer
-from llm.pdf_generator import generate_gr_pdf
+from llm.pdf_generator import generate_gr_pdf, _generate_pdf_playwright
 from preprocess import create_chunks
 from rag.ingest import collection, get_gemini_embedding
 from rag.retrieve import retrieve
@@ -67,7 +68,7 @@ class GenerateResponse(BaseModel):
     draft: dict
     citations: list[Citation] = []
     summary: Optional[str] = None
-    supporting_clauses: list[SupportingClause] = []
+    supporting_clauses: list[str] = []
     answer_found: Optional[bool] = None
     metadata: dict
     warnings: list[str] = []
@@ -87,12 +88,34 @@ def detect_response_type(query: str):
     return "summary"
 
 
+def find_pdf_relative_path(department: str, document: str) -> str:
+    doc_name = (document or "").strip()
+    dept_name = (department or "").strip()
+
+    if not doc_name:
+        return ""
+
+    if dept_name and dept_name != "Unknown" and os.path.isfile(os.path.join(PDF_DIR, dept_name, doc_name)):
+        return f"{quote(dept_name)}/{quote(doc_name)}"
+
+    if os.path.isfile(os.path.join(PDF_DIR, doc_name)):
+        return quote(doc_name)
+
+    for root, _, files in os.walk(PDF_DIR):
+        for f in files:
+            if f.lower() == doc_name.lower():
+                rel = os.path.relpath(os.path.join(root, f), PDF_DIR)
+                rel_parts = rel.replace("\\", "/").split("/")
+                return "/".join(quote(p) for p in rel_parts)
+
+    if dept_name and dept_name != "Unknown":
+        return f"{quote(dept_name)}/{quote(doc_name)}"
+    return quote(doc_name)
+
+
 def build_pdf_url(department: str, document: str) -> str:
-    department = department or "Unknown"
-    document = document or ""
-    if department == "Unknown" or not department:
-        return f"/pdfs/{quote(document)}"
-    return f"/pdfs/{quote(department)}/{quote(document)}"
+    rel_path = find_pdf_relative_path(department, document)
+    return f"/pdfs/{rel_path}"
 
 
 def attach_pdf_urls(citations: list) -> list:
@@ -267,9 +290,15 @@ def finalize_draft_gr(request: FinalizeGRRequest):
         final_pdf_path = os.path.join(dept_pdf_dir, doc_filename)
 
         full_doc_text = structured_draft.get("full_content", "")
+        html_doc_text = structured_draft.get("html_content", "")
         is_marathi = str(language).strip().lower() in ("mr", "marathi", "मराठी")
 
-        generate_gr_pdf(full_doc_text, final_pdf_path, is_marathi=is_marathi)
+        if html_doc_text:
+            success = _generate_pdf_playwright(html_doc_text, final_pdf_path, gr_ref_number=meta.get("gr_ref_number", "Government Resolution"), is_marathi=is_marathi)
+            if not success:
+                generate_gr_pdf(full_doc_text, final_pdf_path, is_marathi=is_marathi, metadata=meta)
+        else:
+            generate_gr_pdf(full_doc_text, final_pdf_path, is_marathi=is_marathi, metadata=meta)
         pdf_url = build_pdf_url(dept, doc_filename)
 
         # Chunk & Embed with status=ACTIVE
@@ -454,4 +483,140 @@ def upload_gr_conflict(request: UploadGRRequest):
         "structured_draft": structured_draft,
         "conflict_report": conflict_report,
         "workflow_state": session["workflow"]
-    }
+    }
+
+
+# ====================================================
+# DYNAMIC DEPARTMENT-FILTERED GR RETRIEVAL ENDPOINTS
+# ====================================================
+
+def normalize_dept(dept_str: str) -> str:
+    if not dept_str:
+        return "unknown"
+    s = dept_str.lower().replace("&", "and").replace(",", "").replace("-", " ")
+    if "electron" in s or "it" in s or "ai" in s or "इलेक्ट्रॉनिक" in s:
+        return "electronics"
+    if "skill" in s or "vocational" in s or "employment" in s or "कौशल्य" in s:
+        return "skill"
+    if "higher" in s or "technical" in s or "उच्च" in s:
+        return "higher"
+    if "energy" in s or "ऊर्जा" in s or "ऊजा" in s:
+        return "energy"
+    if "agri" in s or "कृषि" in s or "कृषी" in s:
+        return "agriculture"
+    if "law" in s or "judic" in s or "justice" in s or "विधी" in s:
+        return "law"
+    if "school" in s or "शालेय" in s:
+        return "school"
+    if "finance" in s or "वित्त" in s:
+        return "finance"
+    if "admin" in s or "सामान्य" in s:
+        return "admin"
+    if "health" in s or "आरोग्य" in s:
+        return "health"
+    return s.strip()
+
+
+def get_all_indexed_gr_records() -> list[dict]:
+    records_by_doc = {}
+
+    all_chunks_path = os.path.join(os.path.dirname(__file__), "..", "data", "chunks", "all_chunks.json")
+    if os.path.exists(all_chunks_path):
+        try:
+            with open(all_chunks_path, "r", encoding="utf-8") as f:
+                chunks = json.load(f)
+
+            for chunk in chunks:
+                meta = chunk.get("metadata", {})
+                doc_name = meta.get("document")
+                if not doc_name or doc_name in records_by_doc:
+                    continue
+
+                dept = meta.get("department", "Unknown")
+                gr_date = meta.get("date", "Unknown")
+                text = chunk.get("text", "").strip()
+
+                # Extract extracted preamble text if available for summary
+                lines = [l.strip() for l in text.splitlines() if l.strip()]
+                extracted_title = ""
+                if lines:
+                    for line in lines[:5]:
+                        if len(line) > 10 and "महाराष्ट्र शासन" not in line and "GOVERNMENT" not in line:
+                            extracted_title = line
+                            break
+
+                records_by_doc[doc_name] = {
+                    "gr_id": f"GR_{doc_name.split('.')[0]}",
+                    "document": doc_name,
+                    "subject": doc_name,
+                    "department": dept,
+                    "gr_ref_number": doc_name,
+                    "date": gr_date,
+                    "pdf_url": build_pdf_url(dept, doc_name),
+                    "summary": extracted_title or f"Government Resolution under {dept} ({gr_date}).",
+                    "status": "ACTIVE"
+                }
+        except Exception as e:
+            logger.error(f"Error reading all_chunks.json: {e}")
+
+    try:
+        registered = GRRegistry._load_registry()
+        for reg in registered:
+            doc_name = f"{reg['gr_id']}.pdf"
+            if doc_name not in records_by_doc:
+                reg_dept = reg.get("department", "Unknown")
+                records_by_doc[doc_name] = {
+                    "gr_id": reg["gr_id"],
+                    "document": doc_name,
+                    "subject": doc_name,
+                    "department": reg_dept,
+                    "gr_ref_number": doc_name,
+                    "date": reg.get("date", "Unknown"),
+                    "pdf_url": build_pdf_url(reg_dept, doc_name),
+                    "summary": f"Finalized official Government Resolution registered under {reg_dept}.",
+                    "status": reg.get("status", "ACTIVE")
+                }
+    except Exception as e:
+        logger.error(f"Error reading GRRegistry: {e}")
+
+    return list(records_by_doc.values())
+
+
+@router.get("/departments")
+def get_departments():
+    records = get_all_indexed_gr_records()
+    dept_map = {}
+
+    for rec in records:
+        dept = rec.get("department", "Unknown")
+        if dept not in dept_map:
+            dept_map[dept] = {
+                "id": dept,
+                "name": dept,
+                "count": 0,
+                "latestDate": rec.get("date", "Unknown"),
+                "grs": []
+            }
+        dept_map[dept]["count"] += 1
+        dept_map[dept]["grs"].append(rec)
+
+    return list(dept_map.values())
+
+
+@router.get("/grs/department/{dept_name}")
+def get_grs_by_department(dept_name: str):
+    target_key = normalize_dept(dept_name)
+    all_records = get_all_indexed_gr_records()
+    results = []
+
+    for rec in all_records:
+        rec_dept = rec.get("department", "")
+        rec_key = normalize_dept(rec_dept)
+        if rec_key == target_key or target_key in rec_key or rec_key in target_key:
+            results.append(rec)
+
+    return {
+        "department": dept_name,
+        "count": len(results),
+        "grs": results
+    }

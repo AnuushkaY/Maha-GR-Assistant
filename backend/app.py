@@ -27,20 +27,60 @@ app.add_middleware(
 )
 
 # ----------------------------
-# Serve Source PDFs
-# (backs the pdf_url links attached to citations in routes.py)
+# Serve Source & Finalized PDFs
 # ----------------------------
+from urllib.parse import unquote
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+from typing import Optional
+
 PDF_DIR = os.path.join(
     os.path.dirname(__file__),
     "data",
     "pdfs"
 )
+BACKEND_DIR = os.path.dirname(__file__)
 
-app.mount(
-    "/pdfs",
-    StaticFiles(directory=PDF_DIR),
-    name="pdfs"
-)
+
+def _resolve_pdf_file_path(requested_path: str) -> Optional[str]:
+    clean_path = unquote(requested_path).strip("/")
+
+    # Direct match in PDF_DIR
+    target = os.path.join(PDF_DIR, clean_path)
+    if os.path.isfile(target):
+        return target
+
+    filename = os.path.basename(clean_path)
+    if not filename.endswith(".pdf"):
+        filename += ".pdf"
+
+    # Search recursively in PDF_DIR
+    for root, _, files in os.walk(PDF_DIR):
+        for f in files:
+            if f.lower() == filename.lower():
+                return os.path.join(root, f)
+
+    # Search in BACKEND_DIR (finalized_grs, root, etc.)
+    for root, _, files in os.walk(BACKEND_DIR):
+        if "venv" in root or "env" in root or "__pycache__" in root:
+            continue
+        for f in files:
+            if f.lower() == filename.lower():
+                return os.path.join(root, f)
+
+    return None
+
+
+@app.get("/pdfs/{file_path:path}")
+def serve_pdf(file_path: str):
+    found_path = _resolve_pdf_file_path(file_path)
+    if found_path and os.path.exists(found_path):
+        return FileResponse(
+            found_path,
+            media_type="application/pdf",
+            headers={"Content-Disposition": f"inline; filename={os.path.basename(found_path)}"}
+        )
+    raise HTTPException(status_code=404, detail=f"PDF file '{file_path}' not found.")
 
 # ----------------------------
 # Home Route

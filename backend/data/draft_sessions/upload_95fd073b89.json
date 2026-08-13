@@ -1,0 +1,32 @@
+{
+    "draft_id": "upload_95fd073b89",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "upload_95fd073b89",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/UPLOAD-EXP-101",
+            "gazette_date": "01 August, 2026",
+            "language": "English",
+            "source": "upload"
+        },
+        "title": "uploaded Government Resolution for Financial Grant Sanction",
+        "full_content": "Government of Maharashtra\nDepartment: Higher and Technical Education Department\nGR Reference: GR-2026/UPLOAD-EXP-101\nSubject: uploaded Government Resolution for Financial Grant Sanction\nDate: 01 August, 2026\n\nThis is an uploaded document."
+    },
+    "workflow": "FINALIZED",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "The new GR document 'GR-2026/UPLOAD-EXP-101' is an uploaded administrative placeholder document and does not contain any substantive financial allocations, project mandates, or beneficiary criteria that directly conflict with the existing active Government Resolutions in the Higher and Technical Education Department.",
+        "conflicts": [],
+        "missing_information": [
+            "The new GR document lacks specific details, financial amounts, budgetary heads, and actionable clauses to perform a thorough comparative conflict analysis."
+        ],
+        "warnings": [
+            "The uploaded GR document appears to be a placeholder or incomplete upload. Ensure that the final version contains all necessary administrative details before publication."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-03T16:36:13Z",
+    "updated_at": "2026-08-03T16:36:28Z"
+}

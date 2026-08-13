@@ -1,0 +1,32 @@
+{
+    "draft_id": "draft_529202b47a",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_529202b47a",
+            "department": "उच्च व तंत्र शिक्षण विभाग",
+            "gr_ref_number": "GR-2026/ED-404/TAB-10",
+            "gazette_date": "२९ जुलै, २०२६",
+            "language": "Marathi",
+            "created_at": "2026-08-03T13:40:38Z"
+        },
+        "title": "कृत्रिम बुद्धिमत्ता संशोधन केंद्रासाठी अनुदान मंजुरी",
+        "full_content": "कृत्रिम बुद्धिमत्ता संशोधन केंद्रासाठी अनुदान मंजुरी बाबत.\n\nमहाराष्ट्र शासन\nउच्च व तंत्र शिक्षण विभाग\nशासन निर्णय क्रमांक: GR-2026/ED-404/TAB-10\nहुतात्मा राजगुरु चौक, मुख्य इमारत, दुसरा मजला,\nमंत्रालय, मुंबई-४०० ०३२.\nदिनांक : २९ जुलै, २०२६.\n\nवाचा :-\n(१) सामान्य प्रशासन विभाग, शासन निर्णय क्र. एसआरव्ही-२०१६/प्र.क्र.२९०/कार्या. १२, दिनांक १९/११/२०१६.\n(२) उच्च व तंत्र शिक्षण विभाग, पत्र क्र. GR-2026/ED-404/TAB-10.\n\nशासन निर्णय-\n\n१. Sanction is hereby accorded to allocate Rs. 50,00,000 for setting up AI Research Labs.\n\n२. Funds must be utilized before March 31, 2027.\n\n३. Quarterly utilization certificates must be submitted to the Directorate.\n\n\n| अ. क्र. | तपशील | रक्कम |\n\n|---|---|---|\n\n| १ | High Performance GPU Servers | ₹३५,००,००० |\n\n| २ | Lab Software Licences | ₹१५,००,००० |\n\n४. सदर शासन आदेश महाराष्ट्र शासनाच्या www.maharashtra.gov.in या संकेत स्थळावर उपलब्ध करण्यात आला असून, त्याचा सांकेतांक क्र. २०२६०७१५१५४४१२७९०३ असा आहे. हा आदेश डिजिटल स्वाक्षरीने साक्षांकित करुन काढण्यात येत आहे.\n\nBy order and in the name of the Governor of Maharashtra.\n\n(राजेश कुमार)\nसह सचिव, महाराष्ट्र शासन\n\nप्रति,\n१) Director of Technical Education, M.S. Mumbai\n२) Accountant General (A&E), Maharashtra I/II\n३) Finance Department, Mantralaya, Mumbai"
+    },
+    "workflow": "DRAFT",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "The proposed GR (GR-2026/ED-404/TAB-10) regarding grant sanction for AI Research Excellence Centre aligns with the existing active GR draft (GR_draft_1151ba5fa2.pdf) under the same reference number, date, and financial allocation (Rs. 50,00,000). No direct policy, financial, eligibility, or temporal conflicts were identified.",
+        "conflicts": [],
+        "missing_information": [
+            "Specific Budget Head details (e.g., 2203-Technical Education) are missing in the new draft GR."
+        ],
+        "warnings": [
+            "Mismatch in Government Resolution Computer Code between GR_draft_1151ba5fa2.pdf (20260724142006040) and the new draft GR (202607151544127903)."
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-03T13:40:38Z",
+    "updated_at": "2026-08-03T13:41:11Z"
+}

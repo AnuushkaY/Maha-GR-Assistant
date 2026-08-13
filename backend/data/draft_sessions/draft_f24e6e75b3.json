@@ -1,0 +1,30 @@
+{
+    "draft_id": "draft_f24e6e75b3",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_f24e6e75b3",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/HTE-101",
+            "gazette_date": "३० जुलै, २०२६",
+            "language": "English",
+            "created_at": "2026-08-02T17:06:08Z"
+        },
+        "title": "शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक सहाय्य मंजूर करण्याबाबत.",
+        "full_content": "शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांसाठी आर्थिक सहाय्य मंजूर करण्याबाबत.\n...\n\nGOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nGovernment Resolution No. GR-2026/HTE-101\nHutatma Rajguru Chowk, Madam Cama Marg,\nMantralaya, Mumbai - 400 032.\nDate: ३० जुलै, २०२६\n\nRead -\n1. Government Resolution No.: GR-2026/HTE-101\n\nPreamble:-\nराज्यातील मान्यताप्राप्त शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळा आधुनिक उपकरणांनी व अद्ययावत सॉफ्टवेअर परवान्यांनी सुसज्ज करणे अत्यंत आवश्यक आहे.\n\nGovernment Resolution:-\n1. उच्च व तंत्र शिक्षण विभागांतर्गत मान्यताप्राप्त शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांच्या विकासासाठी एकूण रु. ४५,००,०००/- इतके आर्थिक सहाय्य मंजूर करण्यात येत आहे.\n2. निधीचा वापर केवळ संशोधन प्रयोगशाळांच्या उपकरणांची खरेदी व आवश्यक सॉफ्टवेअर परवान्यांसाठीच करण्यात यावा.\n3. सर्व खरेदी प्रक्रिया ई-निविदा (e-Tendering) पद्धतीचा वापर करून पार पाडणे अनिवार्य राहील.\n4. खर्चाचे नियमानुसार सक्षम प्राधिकरणाकडून लेखापरीक्षण (Audit) करून उपयोगिता प्रमाणपत्र सादर करावे.\n\n| Sr. No. | Particulars | Amount (Rs.) |\n|---|---|---|\n| 1 | प्रयोगशाळा उपकरणे (Laboratory Equipment) | ₹30,00,000 |\n| 2 | सॉफ्टवेअर परवाने (Software Licenses) | ₹15,00,000 |\n9. This Government Resolution is available on the website of Government of Maharashtra www.maharashtra.gov.in with computer code 202607241420060406. This order is issued under digital signature.\n\nBy order and in the name of the Governor of Maharashtra,\n\n(दिलीप व. जगताप)\nउपसचिव, महाराष्ट्र शासन, Government of Maharashtra\n\nCopy to,\n1. प्रधान सचिव, उच्च व तंत्र शिक्षण विभाग, मंत्रालय, मुंबई.\n2. वित्त विभाग, मंत्रालय, मुंबई.\n3. संचालक, तंत्र शिक्षण संचालनालय, महाराष्ट्र राज्य, मुंबई."
+    },
+    "workflow": "FINALIZED",
+    "conflict_report": {
+        "has_conflicts": false,
+        "conflict_count": 0,
+        "summary": "Conflict analysis failed due to an internal error.",
+        "conflicts": [],
+        "missing_information": [],
+        "warnings": [
+            "Error connecting to LLM or parsing response: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 33.835946001s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}"
+        ]
+    },
+    "resolution": null,
+    "revision": 1,
+    "created_at": "2026-08-02T17:06:08Z",
+    "updated_at": "2026-08-02T17:07:34Z"
+}

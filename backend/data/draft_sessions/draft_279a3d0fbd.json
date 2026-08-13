@@ -1,0 +1,66 @@
+{
+    "draft_id": "draft_279a3d0fbd",
+    "structured_draft": {
+        "metadata": {
+            "draft_id": "draft_279a3d0fbd",
+            "department": "Higher and Technical Education Department",
+            "gr_ref_number": "GR-2026/HTE-101",
+            "gazette_date": "३० जुलै, २०२६",
+            "language": "English",
+            "created_at": "2026-08-02T17:18:21Z"
+        },
+        "title": "Sanction of financial assistance for research laboratories in Government Engineering Colleges",
+        "full_content": "                                                                                  Regarding sanction of financial assistance for\n                                                                                  research laboratories in Government Engineering\n                                                                                  Colleges...\n\nGOVERNMENT OF MAHARASHTRA\nHigher and Technical Education Department\nGovernment Resolution No. GR-2026/HTE-101\nHutatma Rajguru Chowk, Madam Cama Marg,\nMantralaya, Mumbai - 400 032.\nDate: 30th July, 2026\n\nPreamble:-\nEquipping research laboratories in recognized Government Engineering Colleges across the State with modern equipment and updated software licenses is highly essential. The core objective of the State Government is to strengthen the higher education infrastructure across Maharashtra and to provide state-of-the-art research facilities to faculty members and research scholars.\n\nIn light of this, the proposal to grant financial assistance for upgrading research laboratories in recognized Government Engineering Colleges under the Department of Higher and Technical Education was under the active consideration of the Government.\n\nGovernment Resolution:-\nIn pursuance of the preamble stated above, the Government hereby accords sanction for financial assistance amounting to ₹4,50,000/- (Rupees Four Lakh Fifty Thousand Only) for the development and upgradation of research laboratories in recognized Government Engineering Colleges under the Higher and Technical Education Department.\n\n1. Financial Breakdown:\n\n| Sr. No. | Particulars | Amount (Rs.) |\n|---|---|---|\n| 1. | Laboratory Equipment | ₹3,00,000/- |\n| 2. | Software Licenses | ₹1,50,000/- |\n| **Total** | | **₹4,50,000/-** |\n\n2. Budget Head:\nThe expenditure incurred for this purpose shall be debited to the Budget Head: \"2203-Technical Education (202)(00)(01) Strengthening of Laboratories\".\n\n3. Terms and Conditions:\n   i. The sanctioned grant shall be utilized strictly for the procurement of research laboratory equipment and necessary software licenses only.\n   ii. It shall be mandatory to carry out all procurement procedures through the e-Tendering system as per Government rules.\n   iii. Upon utilization of funds, an audited Utilization Certificate issued by the competent authority must be submitted promptly.\n\nThis Government Resolution is available on the website of Government of Maharashtra www.maharashtra.gov.in with computer code 202607241420060406. This order is issued under digital signature.\n\nBy order and in the name of the Governor of Maharashtra,\n\n(Dilip V. Jagtap)\nDeputy Secretary, Government of Maharashtra\n\nCopy to:\n1. Principal Secretary, Higher and Technical Education Department, Mantralaya, Mumbai.\n2. Finance Department, Mantralaya, Mumbai.\n3. Director, Directorate of Technical Education, Maharashtra State, Mumbai.\n4. Select File (HTE-101)."
+    },
+    "workflow": "FINALIZED",
+    "conflict_report": {
+        "has_conflicts": true,
+        "conflict_count": 2,
+        "summary": "Analysis revealed major financial inconsistencies between the new GR document and existing active GR drafts sharing the same Government Resolution number (GR-2026/HTE-101). The new GR sanctions ₹4,50,000/-, whereas existing drafts GR_draft_c8662cf757.pdf and GR_draft_f24e6e75b3.pdf sanction ₹45,00,000/-, presenting a 10-fold financial allocation mismatch.",
+        "conflicts": [
+            {
+                "conflict_id": "CONFLICT-001",
+                "type": "Financial Inconsistency",
+                "severity": "High",
+                "confidence": 0.95,
+                "existing_gr_id": "GR-2026/HTE-101",
+                "existing_document": "GR_draft_c8662cf757.pdf",
+                "existing_department": "उच्च व तंत्र शिक्षण विभाग",
+                "existing_chunk_numbers": [
+                    1,
+                    2
+                ],
+                "existing_clause": "उच्च व तंत्र शिक्षण विभागांतर्गत मान्यताप्राप्त शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांच्या विकासासाठी एकूण रु. ४५,००,०००/- (अक्षरी रुपये पंचेचाळीस लाख फक्त) इतके आर्थिक सहाय्य मंजूर करण्यात येत आहे. (१. प्रयोगशाळा उपकरणे: ३०,००,०००/-, २. सॉफ्टवेअर परवाने: १५,००,०००/-)",
+                "new_clause": "accords sanction for financial assistance amounting to ₹4,50,000/- (Rupees Four Lakh Fifty Thousand Only) for the development and upgradation of research laboratories in recognized Government Engineering Colleges... (1. Laboratory Equipment: ₹3,00,000/-, 2. Software Licenses: ₹1,50,000/-)",
+                "reason": "The new GR specifies a total financial sanction of ₹4,50,000/-, whereas existing GR_draft_c8662cf757.pdf under the identical GR number (GR-2026/HTE-101) sanctions ₹45,00,000/-. Both the total sanctioned amount and the component-wise breakdown differ by a factor of 10.",
+                "recommended_resolution": "Verify the correct sanctioned financial outlay with the Finance Department and align the draft figures before final publication or issue an official Corrigendum (Shuddhipatrak)."
+            },
+            {
+                "conflict_id": "CONFLICT-002",
+                "type": "Financial Inconsistency",
+                "severity": "High",
+                "confidence": 0.95,
+                "existing_gr_id": "GR-2026/HTE-101",
+                "existing_document": "GR_draft_f24e6e75b3.pdf",
+                "existing_department": "Higher and Technical Education Department",
+                "existing_chunk_numbers": [
+                    1,
+                    2
+                ],
+                "existing_clause": "उच्च व तंत्र शिक्षण विभागांतर्गत मान्यताप्राप्त शासकीय अभियांत्रिकी महाविद्यालयांमधील संशोधन प्रयोगशाळांच्या विकासासाठी एकूण रु. ४५,००,०००/- इतके आर्थिक सहाय्य मंजूर करण्यात येत आहे. (1. Laboratory Equipment: ₹30,00,000, 2. Software Licenses: ₹15,00,000)",
+                "new_clause": "accords sanction for financial assistance amounting to ₹4,50,000/- (Rupees Four Lakh Fifty Thousand Only) ... (1. Laboratory Equipment: ₹3,00,000/-, 2. Software Licenses: ₹1,50,000/-)",
+                "reason": "The proposed document grants ₹4,50,000/- while GR_draft_f24e6e75b3.pdf under the same reference code records ₹45,00,000/-.",
+                "recommended_resolution": "Ensure consistency in financial allocation across all language versions/drafts of GR No. GR-2026/HTE-101."
+            }
+        ],
+        "missing_information": [],
+        "warnings": [
+            "Multiple active GR draft files exist with identical GR numbers (GR-2026/HTE-101) and computer reference codes (202607241420060406) but containing conflicting financial amounts (₹45,00,000 vs ₹4,50,000)."
+        ]
+    },
+    "resolution": "DEPRECATE_EXISTING",
+    "revision": 1,
+    "created_at": "2026-08-02T17:18:21Z",
+    "updated_at": "2026-08-02T17:22:23Z",
+    "deprecated_gr_id": "GR-2026/HTE-101"
+}
